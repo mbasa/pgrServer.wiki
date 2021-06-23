@@ -1,4 +1,4 @@
-# Welcome to the pgrServer wiki!
+## Welcome to the pgrServer wiki!
 
 ### Data and Topology creation
 
