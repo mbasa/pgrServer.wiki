@@ -1,4 +1,3 @@
-# Importing Data Using Osm2Po
 
 Below are the steps that can be used to import OSM road networks and create topologies that can be used for *pgrServer* services using Osm2Po. Osm2Po is a Java application that converts OSM XML data files into a SQL file output that can be imported into PostgreSQL to create a table that contains the attributes and geometric data of the OSM file, and creates a topology on that data. 
 
