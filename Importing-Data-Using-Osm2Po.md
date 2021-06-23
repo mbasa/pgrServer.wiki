@@ -37,19 +37,19 @@ psql -f great_britain_2po_4pgr.sql pgr
 
 * create a spatial index on the Geographic Field
 
-```
+```sql
 create index ukndx on great_britain_2po_4pgr using gist( geom_way );
 ```
 
 * do a vacuum full on the table to update the table stats.
 
-```
+```sql
 VACUUM FULL;
 ```
 
 * and finally, create the *pgrserver* VIEW table that will be used by the pgrServer service.
 
-```
+```sql
 create view pgrserver as select id,source,target,cost * 3600 as cost,geom_way as geom from great_britain_2po_4pgr  ;
 ```
 
