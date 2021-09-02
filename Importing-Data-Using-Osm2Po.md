@@ -50,8 +50,8 @@ VACUUM FULL;
 * and finally, create the *pgrserver* VIEW table that will be used by the pgrServer service.
 
 ```sql
-create view pgrserver as select id,source,target,cost * 3600 as cost,geom_way as geom from great_britain_2po_4pgr  ;
+create view pgrserver as select id,source,target,cost * 36000 as cost,geom_way as geom from great_britain_2po_4pgr  ;
 ```
 
 
-**NOTE:** The cost value produced by osm2po is too small and confuses the routing algorithms. This is the reason why the cost is multiplied by *3600*.
+**NOTE:** The cost value produced by osm2po is too small and confuses the routing algorithms. This is the reason why the cost is multiplied by *36000*.
