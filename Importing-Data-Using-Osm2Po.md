@@ -7,7 +7,28 @@ For this example, the latest U.K. road network will be imported. This example al
 
 * download [Osm2Po](https://osm2po.de)
 
-* apply fix in order for osm2po to create SQL files.
+* apply fix in order for osm2po to create SQL files by uncommenting out the following lines in osm2po.config
+
+```
+postp.0.class = de.cm.osm2po.plugins.postp.PgRoutingWriter
+postp.0.writeMultiLineStrings = true
+postp.1.class = de.cm.osm2po.plugins.postp.PgVertexWriter
+postp.2.class = de.cm.osm2po.plugins.postp.PgPolyWayWriter
+postp.3.class = de.cm.osm2po.plugins.postp.PgPolyRelWriter
+
+postp.4.class = de.cm.osm2po.postp.SndExtensionBuilder
+postp.5.class = de.cm.osm2po.postp.BndExtensionBuilder
+postp.6.class = de.cm.osm2po.postp.MlgExtensionBuilder
+postp.6.id = 0
+postp.6.maxLevel = 3, 1.0
+
+postp.7.class = de.cm.osm2po.sd.postp.SdGraphBuilder
+
+# Pg*Writer usually create sql files. Enable the following
+# parameter to redirect them to stdout (console) e.g.:
+
+postp.1.pipeOut = true
+```
  
 * download great-britain-latest.osm.pbf from [GeoFabrik](https://download.geofabrik.de/europe/great-britain.html)
 
@@ -50,8 +71,9 @@ VACUUM FULL;
 * and finally, create the *pgrserver* VIEW table that will be used by the pgrServer service.
 
 ```sql
-create view pgrserver as select id,source,target,cost * 36000 as cost,geom_way as geom from great_britain_2po_4pgr  ;
+create view pgrserver as select id,source,target,cost,km * 1000 as length,
+geom_way as geom from great_britain_2po_4pgr  ;
 ```
 
 
-**NOTE:** The cost value produced by osm2po is too small and confuses the routing algorithms. This is the reason why the cost is multiplied by *36000*.
+**NOTE:** The length has to be in **Meters** (m) Units.This is the reason why `km` is multiplied by 1000. 
