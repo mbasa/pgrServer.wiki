@@ -71,9 +71,14 @@ VACUUM FULL;
 * and finally, create the *pgrserver* VIEW table that will be used by the pgrServer service.
 
 ```sql
-create view pgrserver as select id,source,target,cost,km * 1000 as length,
+create view pgrserver as select id,source,target,cost,reverse_cost,km * 1000 as length,
 geom_way as geom from great_britain_2po_4pgr  ;
 ```
 
 
-**NOTE:** The length has to be in **Meters** (m) Units.This is the reason why `km` is multiplied by 1000. 
+**NOTE:** 
+
+1. The length has to be in **Meters** (m) Units.This is the reason why `km` is multiplied by 1000. 
+2. The reverse_cost value has to be **greater than** the cost in order for the edge to be considered as a one-way street.
+
+
